@@ -1,0 +1,27 @@
+{
+  "postType": "动态类型",
+  "postTypes": {
+    "STANDARD": "最新动态",
+    "EVENT": "活动",
+    "OFFER": "优惠"
+  },
+  "eventTitle": "标题",
+  "eventTitlePlaceholder": "活动/优惠标题（最多 58 字）",
+  "startDate": "开始日期",
+  "endDate": "结束日期",
+  "button": "按钮",
+  "buttonNone": "不加按钮",
+  "buttons": {
+    "BOOK": "预订",
+    "ORDER": "在线订购",
+    "SHOP": "购买",
+    "LEARN_MORE": "了解详情",
+    "SIGN_UP": "注册",
+    "CALL": "立即致电"
+  },
+  "buttonUrl": "按钮链接",
+  "couponCode": "优惠码",
+  "redeemUrl": "兑换链接",
+  "terms": "使用条款",
+  "tips": "只会使用第一张图片；活动和优惠需要填写标题和起止日期。"
+}

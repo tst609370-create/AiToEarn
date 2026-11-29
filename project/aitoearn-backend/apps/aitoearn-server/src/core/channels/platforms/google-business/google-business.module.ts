@@ -5,6 +5,9 @@ import { isAvailablePlatformConfig, isVisiblePlatformConfig } from '../platforms
 import { PlatformIntegrationRegistry } from '../platforms.registry'
 import { PlatformRegistryModule } from '../platforms.registry.module'
 import { GoogleBusinessAuthProvider } from './google-business-auth.provider'
+import { GoogleBusinessEngagementProvider } from './google-business-engagement.provider'
+import { GoogleBusinessPublishProvider } from './google-business-publish.provider'
+import { GoogleBusinessWorkProvider } from './google-business-work.provider'
 import { GoogleBusinessConfig } from './google-business.config'
 import { GOOGLE_BUSINESS_METADATA } from './google-business.constants'
 import { GoogleBusinessService } from './google-business.service'
@@ -48,15 +51,24 @@ export class GoogleBusinessModule {
         { provide: GoogleBusinessConfig, useValue: availableConfig },
         GoogleBusinessService,
         GoogleBusinessAuthProvider,
+        GoogleBusinessPublishProvider,
+        GoogleBusinessEngagementProvider,
+        GoogleBusinessWorkProvider,
         {
           provide: 'GOOGLE_BUSINESS_INTEGRATION',
           inject: [
             PlatformIntegrationRegistry,
             GoogleBusinessAuthProvider,
+            GoogleBusinessPublishProvider,
+            GoogleBusinessEngagementProvider,
+            GoogleBusinessWorkProvider,
           ],
           useFactory: (
             registry: PlatformIntegrationRegistry,
             auth: GoogleBusinessAuthProvider,
+            publish: GoogleBusinessPublishProvider,
+            engagement: GoogleBusinessEngagementProvider,
+            work: GoogleBusinessWorkProvider,
           ) => {
             registry.register({
               platform: GOOGLE_BUSINESS_METADATA.platform,
@@ -64,6 +76,9 @@ export class GoogleBusinessModule {
               metadata,
               runtime: {},
               auth,
+              publish,
+              engagement,
+              work,
             })
           },
         },
@@ -71,6 +86,9 @@ export class GoogleBusinessModule {
       exports: [
         GoogleBusinessService,
         GoogleBusinessAuthProvider,
+        GoogleBusinessPublishProvider,
+        GoogleBusinessEngagementProvider,
+        GoogleBusinessWorkProvider,
       ],
     }
   }

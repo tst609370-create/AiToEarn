@@ -4,6 +4,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { PlatformStatus } from '../platforms.interface'
 import { PlatformIntegrationRegistry } from '../platforms.registry'
 import { GoogleBusinessAuthProvider } from './google-business-auth.provider'
+import { GoogleBusinessEngagementProvider } from './google-business-engagement.provider'
+import { GoogleBusinessPublishProvider } from './google-business-publish.provider'
+import { GoogleBusinessWorkProvider } from './google-business-work.provider'
 import { GoogleBusinessConfig } from './google-business.config'
 import { GoogleBusinessModule } from './google-business.module'
 
@@ -17,6 +20,9 @@ interface GoogleBusinessIntegrationProvider {
   useFactory: (
     registry: PlatformIntegrationRegistry,
     auth: GoogleBusinessAuthProvider,
+    publish: GoogleBusinessPublishProvider,
+    engagement: GoogleBusinessEngagementProvider,
+    work: GoogleBusinessWorkProvider,
   ) => void
 }
 
@@ -32,7 +38,7 @@ function getGoogleBusinessIntegrationProvider(providers: Provider[]): GoogleBusi
 }
 
 describe('google business module registration', () => {
-  it('registers only auth capabilities for available Google Business config', () => {
+  it('registers auth, publish, review and post capabilities for available Google Business config', () => {
     const moduleDefinition = GoogleBusinessModule.forRoot({
       status: PlatformStatus.Available,
       clientId: 'client-id',
@@ -47,6 +53,9 @@ describe('google business module registration', () => {
     expect(integrationProvider.inject).toEqual([
       PlatformIntegrationRegistry,
       GoogleBusinessAuthProvider,
+      GoogleBusinessPublishProvider,
+      GoogleBusinessEngagementProvider,
+      GoogleBusinessWorkProvider,
     ])
 
     const registry = new PlatformIntegrationRegistry()
@@ -54,16 +63,20 @@ describe('google business module registration', () => {
       revoke: async () => undefined,
       listSelectableAccounts: async () => [],
     } as GoogleBusinessAuthProvider
-    integrationProvider.useFactory(registry, authProvider)
+    const service = {} as never
+    const publishProvider = new GoogleBusinessPublishProvider(service)
+    const engagementProvider = new GoogleBusinessEngagementProvider(service)
+    const workProvider = new GoogleBusinessWorkProvider(service)
+    integrationProvider.useFactory(registry, authProvider, publishProvider, engagementProvider, workProvider)
 
     const integration = registry.get(AccountType.GoogleBusiness)
     const metadata = registry.listMetadata()[0]
 
     expect(integration.auth).toBe(authProvider)
-    expect(integration.publish).toBeUndefined()
+    expect(integration.publish).toBe(publishProvider)
     expect(integration.analytics).toBeUndefined()
-    expect(integration.engagement).toBeUndefined()
-    expect(integration.work).toBeUndefined()
+    expect(integration.engagement).toBe(engagementProvider)
+    expect(integration.work).toBe(workProvider)
     expect(integration.webhook).toBeUndefined()
     expect(metadata?.capabilities).toMatchObject({
       auth: {
@@ -73,7 +86,9 @@ describe('google business module registration', () => {
         refreshAccountAccess: false,
       },
       publish: {
-        supported: false,
+        supported: true,
+        cancel: true,
+        update: false,
       },
       analytics: {
         account: false,
@@ -82,16 +97,15 @@ describe('google business module registration', () => {
       engagement: {
         comments: {
           list: {
-            supported: false,
+            supported: true,
           },
           create: {
-            supported: false,
+            supported: true,
           },
         },
-        functions: [],
       },
       work: {
-        listWorks: false,
+        listWorks: true,
         getLinkInfo: false,
         getDetail: false,
       },

@@ -12,6 +12,7 @@ import { useTransClient } from '@/app/i18n/client'
 import { PlatformIcon } from '@/components/common/PlatformIcon'
 import BilibParams from '@/components/PublishDialog/compoents/PlatParamsSetting/plats/BilibParams'
 import FacebookParams from '@/components/PublishDialog/compoents/PlatParamsSetting/plats/FacebookParams'
+import GoogleBusinessParams from '@/components/PublishDialog/compoents/PlatParamsSetting/plats/GoogleBusinessParams'
 import InstagramParams from '@/components/PublishDialog/compoents/PlatParamsSetting/plats/InstagramParams'
 import KwaiParams from '@/components/PublishDialog/compoents/PlatParamsSetting/plats/KwaiParams'
 import PinterestParams from '@/components/PublishDialog/compoents/PlatParamsSetting/plats/PinterestParams'
@@ -120,6 +121,10 @@ const PlatParamsSetting = memo(
           case PlatType.Twitter:
             return (
               <TwitterParams pubItem={pubItem} isMobile={isMobile} />
+            )
+          case PlatType.GoogleBusiness:
+            return (
+              <GoogleBusinessParams pubItem={pubItem} isMobile={isMobile} />
             )
           default:
             return (

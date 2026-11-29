@@ -65,3 +65,103 @@ export interface GoogleBusinessAccount {
   role: string
   verificationState?: string
 }
+
+export enum GoogleBusinessLocalPostTopicType {
+  Standard = 'STANDARD',
+  Event = 'EVENT',
+  Offer = 'OFFER',
+}
+
+export enum GoogleBusinessCallToActionType {
+  Book = 'BOOK',
+  Order = 'ORDER',
+  Shop = 'SHOP',
+  LearnMore = 'LEARN_MORE',
+  SignUp = 'SIGN_UP',
+  Call = 'CALL',
+}
+
+export enum GoogleBusinessStarRating {
+  One = 'ONE',
+  Two = 'TWO',
+  Three = 'THREE',
+  Four = 'FOUR',
+  Five = 'FIVE',
+}
+
+export interface GoogleBusinessDate {
+  year: number
+  month: number
+  day: number
+}
+
+export interface GoogleBusinessLocalPostInput {
+  languageCode?: string
+  summary?: string
+  topicType: GoogleBusinessLocalPostTopicType
+  callToAction?: {
+    actionType: GoogleBusinessCallToActionType
+    url?: string
+  }
+  media?: Array<{
+    mediaFormat: 'PHOTO'
+    sourceUrl: string
+  }>
+  event?: {
+    title: string
+    schedule: {
+      startDate: GoogleBusinessDate
+      endDate: GoogleBusinessDate
+    }
+  }
+  offer?: {
+    couponCode?: string
+    redeemOnlineUrl?: string
+    termsConditions?: string
+  }
+}
+
+export interface GoogleBusinessLocalPost extends Partial<Omit<GoogleBusinessLocalPostInput, 'media'>> {
+  name: string
+  state?: string
+  searchUrl?: string
+  createTime?: string
+  updateTime?: string
+  media?: Array<{
+    mediaFormat: 'PHOTO'
+    sourceUrl?: string
+    googleUrl?: string
+  }>
+}
+
+export interface GoogleBusinessLocalPostListResponse {
+  localPosts?: GoogleBusinessLocalPost[]
+  nextPageToken?: string
+}
+
+export interface GoogleBusinessReviewReply {
+  comment: string
+  updateTime?: string
+}
+
+export interface GoogleBusinessReview {
+  name: string
+  reviewId?: string
+  reviewer?: {
+    displayName?: string
+    profilePhotoUrl?: string
+    isAnonymous?: boolean
+  }
+  starRating?: GoogleBusinessStarRating
+  comment?: string
+  createTime?: string
+  updateTime?: string
+  reviewReply?: GoogleBusinessReviewReply
+}
+
+export interface GoogleBusinessReviewListResponse {
+  reviews?: GoogleBusinessReview[]
+  averageRating?: number
+  totalReviewCount?: number
+  nextPageToken?: string
+}

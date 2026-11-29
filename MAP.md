@@ -41,5 +41,6 @@
 ## 常见改动去哪
 - 改部署/端口/密钥生成 → `deploy/bt-install.sh`
 - 改路由/上传大小 → `nginx/nginx.conf`
-- 加/改平台对接 → `project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms`
+- 加/改平台对接 → `project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms`（每个平台一个目录：`*-auth/publish/engagement/work.provider.ts` + `*.module.ts` 注册到 registry；前端在 `aitoearn-web/src/app/config/platConfig.ts` 的 `PlatType` 及各 `Record<PlatType,…>` 映射、`PlatParamsSetting/plats/*Params.tsx`、`PublishDialog.util.ts#buildChannelPublishOption` 接入）
+- Google 商家（Google 地图）渠道 → 后端 `platforms/google-business/`（动态=localPosts，评论=顾客评价 reviews，回复=review reply），前端 `plats/GoogleBusinessParams.tsx`；Google Cloud 申请与配置见 `docs/GOOGLE_BUSINESS_CN.md`
 - 改 AI 模型 → `apps/aitoearn-ai/config/config.yaml` 的 `ai:` 段与 `src/core/ai`

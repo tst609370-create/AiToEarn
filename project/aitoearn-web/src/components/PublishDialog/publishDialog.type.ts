@@ -213,6 +213,22 @@ export interface IPlatOption {
     // 视频上传来源
     source?: string
   }
+  google_business?: PlatformPublishOption & {
+    // 动态类型：STANDARD 最新动态、EVENT 活动、OFFER 优惠
+    topicType?: 'STANDARD' | 'EVENT' | 'OFFER'
+    // 活动/优惠标题
+    eventTitle?: string
+    // 开始/结束日期 YYYY-MM-DD
+    startDate?: string
+    endDate?: string
+    // 行动按钮
+    actionType?: 'BOOK' | 'ORDER' | 'SHOP' | 'LEARN_MORE' | 'SIGN_UP' | 'CALL'
+    actionUrl?: string
+    // 优惠信息
+    couponCode?: string
+    redeemOnlineUrl?: string
+    termsConditions?: string
+  }
   threads?: PlatformPublishOption & {
     // 回复控制
     reply_control?: string

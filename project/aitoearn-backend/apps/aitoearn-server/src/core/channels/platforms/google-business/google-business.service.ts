@@ -2,7 +2,12 @@ import type { AxiosError, AxiosInstance } from 'axios'
 import type { GoogleBusinessErrorBody } from './google-business.exception'
 import type {
   GoogleBusinessAccount,
+  GoogleBusinessLocalPost,
+  GoogleBusinessLocalPostInput,
+  GoogleBusinessLocalPostListResponse,
   GoogleBusinessLocation,
+  GoogleBusinessReviewListResponse,
+  GoogleBusinessReviewReply,
 } from './google-business.interface'
 import { Injectable } from '@nestjs/common'
 import axios from 'axios'
@@ -15,6 +20,7 @@ export class GoogleBusinessService {
   private readonly http: AxiosInstance
   private readonly accountApiBaseUrl = 'https://mybusinessaccountmanagement.googleapis.com/v1'
   private readonly apiBaseUrl = 'https://mybusinessbusinessinformation.googleapis.com/v1'
+  private readonly v4BaseUrl = 'https://mybusiness.googleapis.com/v4'
 
   constructor(private readonly cfg: GoogleBusinessConfig) {
     this.http = this.createHttpClient()
@@ -184,5 +190,81 @@ export class GoogleBusinessService {
     } while (pageToken)
 
     return locations
+  }
+
+  async createLocalPost(
+    accessToken: string,
+    locationName: string,
+    post: GoogleBusinessLocalPostInput,
+  ): Promise<GoogleBusinessLocalPost> {
+    const response = await this.http.post<GoogleBusinessLocalPost>(
+      `${this.v4BaseUrl}/${locationName}/localPosts`,
+      post,
+      { headers: this.authHeaders(accessToken) },
+    )
+    return response.data
+  }
+
+  async deleteLocalPost(accessToken: string, localPostName: string): Promise<void> {
+    await this.http.delete(`${this.v4BaseUrl}/${localPostName}`, {
+      headers: this.authHeaders(accessToken),
+    })
+  }
+
+  async listLocalPosts(
+    accessToken: string,
+    locationName: string,
+    query: { pageSize: number, pageToken?: string },
+  ): Promise<GoogleBusinessLocalPostListResponse> {
+    const response = await this.http.get<GoogleBusinessLocalPostListResponse>(
+      `${this.v4BaseUrl}/${locationName}/localPosts`,
+      {
+        headers: this.authHeaders(accessToken),
+        params: { pageSize: query.pageSize, ...(query.pageToken && { pageToken: query.pageToken }) },
+      },
+    )
+    return response.data
+  }
+
+  async listReviews(
+    accessToken: string,
+    locationName: string,
+    query: { pageSize: number, pageToken?: string },
+  ): Promise<GoogleBusinessReviewListResponse> {
+    const response = await this.http.get<GoogleBusinessReviewListResponse>(
+      `${this.v4BaseUrl}/${locationName}/reviews`,
+      {
+        headers: this.authHeaders(accessToken),
+        params: {
+          pageSize: query.pageSize,
+          orderBy: 'updateTime desc',
+          ...(query.pageToken && { pageToken: query.pageToken }),
+        },
+      },
+    )
+    return response.data
+  }
+
+  async updateReviewReply(
+    accessToken: string,
+    reviewName: string,
+    comment: string,
+  ): Promise<GoogleBusinessReviewReply> {
+    const response = await this.http.put<GoogleBusinessReviewReply>(
+      `${this.v4BaseUrl}/${reviewName}/reply`,
+      { comment },
+      { headers: this.authHeaders(accessToken) },
+    )
+    return response.data
+  }
+
+  async deleteReviewReply(accessToken: string, reviewName: string): Promise<void> {
+    await this.http.delete(`${this.v4BaseUrl}/${reviewName}/reply`, {
+      headers: this.authHeaders(accessToken),
+    })
+  }
+
+  private authHeaders(accessToken: string) {
+    return { Authorization: `Bearer ${accessToken}` }
   }
 }

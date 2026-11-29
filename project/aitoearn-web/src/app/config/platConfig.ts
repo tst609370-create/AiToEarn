@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image'
 import bilibiliIcon from '@/assets/svgs/plat/bilibili.svg'
 import douyinIcon from '@/assets/svgs/plat/douyin.svg'
 import facebookIcon from '@/assets/svgs/plat/facebook.svg'
+import googleBusinessIcon from '@/assets/svgs/plat/google-business.svg'
 import gzhIcon from '@/assets/svgs/plat/gzh.svg'
 import instagramIcon from '@/assets/svgs/plat/instagram.svg'
 import ksIcon from '@/assets/svgs/plat/ks.svg'
@@ -29,6 +30,7 @@ export enum PlatType {
   Threads = 'threads',
   Pinterest = 'pinterest',
   LinkedIn = 'linkedin',
+  GoogleBusiness = 'google_business',
 }
 
 type PlatformIconAsset = string | StaticImageData
@@ -60,6 +62,7 @@ export const AccountPlatInfoMap = new Map<PlatType, AccountPlatInfo>([
   [PlatType.Threads, { name: 'Threads', icon: getIconSrc(threadsIcon) }],
   [PlatType.Pinterest, { name: 'Pinterest', icon: getIconSrc(pinterestIcon) }],
   [PlatType.LinkedIn, { name: 'LinkedIn', icon: getIconSrc(linkedinIcon) }],
+  [PlatType.GoogleBusiness, { name: 'Google Business', icon: getIconSrc(googleBusinessIcon) }],
 ])
 
 export const RegionSortedPlatInfoArr = Array.from(AccountPlatInfoMap.entries())
