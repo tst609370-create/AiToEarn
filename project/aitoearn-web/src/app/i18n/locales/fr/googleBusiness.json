@@ -1,0 +1,27 @@
+{
+  "postType": "Post type",
+  "postTypes": {
+    "STANDARD": "Update",
+    "EVENT": "Event",
+    "OFFER": "Offer"
+  },
+  "eventTitle": "Title",
+  "eventTitlePlaceholder": "Event / offer title (max 58 chars)",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "button": "Button",
+  "buttonNone": "No button",
+  "buttons": {
+    "BOOK": "Book",
+    "ORDER": "Order online",
+    "SHOP": "Buy",
+    "LEARN_MORE": "Learn more",
+    "SIGN_UP": "Sign up",
+    "CALL": "Call now"
+  },
+  "buttonUrl": "Button link",
+  "couponCode": "Coupon code",
+  "redeemUrl": "Redeem link",
+  "terms": "Terms",
+  "tips": "Only one photo is used. Event and offer posts need a title and dates."
+}

@@ -3,6 +3,7 @@ import { PlatType } from '@/app/config/platConfig'
 import bilibiliIcon from '@/assets/svgs/plat/bilibili.svg'
 import douyinIcon from '@/assets/svgs/plat/douyin.svg'
 import facebookIcon from '@/assets/svgs/plat/facebook.svg'
+import googleBusinessIcon from '@/assets/svgs/plat/google-business.svg'
 import gzhIcon from '@/assets/svgs/plat/gzh.svg'
 import instagramIcon from '@/assets/svgs/plat/instagram.svg'
 import ksIcon from '@/assets/svgs/plat/ks.svg'
@@ -32,6 +33,7 @@ const STATIC_PLATFORM_ICON_MAP: Record<PlatType, StaticPlatformIconAsset> = {
   [PlatType.Threads]: threadsIcon,
   [PlatType.Pinterest]: pinterestIcon,
   [PlatType.LinkedIn]: linkedinIcon,
+  [PlatType.GoogleBusiness]: googleBusinessIcon,
 }
 
 function getStaticAssetSrc(asset: StaticPlatformIconAsset) {

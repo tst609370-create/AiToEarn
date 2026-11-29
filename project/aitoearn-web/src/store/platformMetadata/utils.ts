@@ -15,6 +15,7 @@ export const TASK_EXCLUDED_PLATFORMS = new Set<PlatType>([
   PlatType.WxGzh,
   PlatType.Pinterest,
   PlatType.LinkedIn,
+  PlatType.GoogleBusiness,
 ])
 
 const COLLECT_UNSUPPORTED_PLATFORMS = new Set<PlatType>([
@@ -99,6 +100,11 @@ const DEFAULT_PLATFORM_DISPLAY_NAMES: Record<PlatType, Partial<Record<string, st
     'en': 'LinkedIn',
     'en-US': 'LinkedIn',
     'zh-CN': 'LinkedIn',
+  },
+  [PlatType.GoogleBusiness]: {
+    'en': 'Google Business',
+    'en-US': 'Google Business',
+    'zh-CN': 'Google 商家',
   },
 }
 

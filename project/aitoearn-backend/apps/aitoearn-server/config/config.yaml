@@ -126,8 +126,16 @@ channel:
       - email
       - w_member_social
   googleBusiness:
-    status: hidden
+    status: available
+    clientId: ''
+    clientSecret: ''
+    redirectUri: https://localhost/api/v2/channels/accounts/auth/google_business/callback
     logoUrl: https://assets.aitoearn.ai/platforms/google-business.svg
+    scopes:
+      - openid
+      - email
+      - profile
+      - https://www.googleapis.com/auth/business.manage
   pinterest:
     status: available
     clientId: ''

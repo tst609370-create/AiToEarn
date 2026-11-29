@@ -34,6 +34,7 @@ export const PLATFORM_ACCOUNT_BORDER_COLORS: Record<PlatType, string> = {
   [PlatType.Threads]: 'oklch(57% 0.11 295)',
   [PlatType.Pinterest]: 'oklch(52% 0.23 18)',
   [PlatType.LinkedIn]: 'oklch(56% 0.17 240)',
+  [PlatType.GoogleBusiness]: 'oklch(58% 0.19 258)',
 }
 
 export function getPlatformAccountBorderColor(platType: PlatType) {
@@ -697,6 +698,33 @@ function buildThreadsOption(item: PubItem) {
   })
 }
 
+function buildGoogleBusinessOption(item: PubItem) {
+  const option = item.params.option.google_business
+  if (!option)
+    return undefined
+
+  const topicType = option.topicType ?? 'STANDARD'
+  const hasSchedule = topicType !== 'STANDARD' && option.startDate && option.endDate
+  const actionUrl = option.actionUrl?.trim()
+
+  return compactPublishOption({
+    topicType,
+    callToAction: topicType !== 'OFFER' && option.actionType
+      ? compactPublishOption({ actionType: option.actionType, url: option.actionType === 'CALL' ? undefined : actionUrl })
+      : undefined,
+    event: hasSchedule
+      ? compactPublishOption({ title: option.eventTitle?.trim() || undefined, startDate: option.startDate, endDate: option.endDate })
+      : undefined,
+    offer: topicType === 'OFFER'
+      ? compactPublishOption({
+          couponCode: option.couponCode?.trim() || undefined,
+          redeemOnlineUrl: option.redeemOnlineUrl?.trim() || undefined,
+          termsConditions: option.termsConditions?.trim() || undefined,
+        })
+      : undefined,
+  })
+}
+
 function buildTwitterPollOption(item: PubItem) {
   const poll = item.params.option.twitter?.poll
   if (!poll)
@@ -743,6 +771,8 @@ export function buildChannelPublishOption(item: PubItem) {
       return buildThreadsOption(item)
     case 'twitter':
       return buildTwitterOption(item)
+    case 'google_business':
+      return buildGoogleBusinessOption(item)
     default:
       return undefined
   }
